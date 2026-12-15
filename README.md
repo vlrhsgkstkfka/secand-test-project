@@ -21,3 +21,10 @@
 
 - [REI · Rock Climbing Techniques & Moves](https://www.rei.com/learn/expert-advice/climbing-techniques.html)
 - [harryhyuan · Movement Prep Follow Along for Climbing](https://www.youtube.com/watch?v=5ZqH-lZCakI)
+
+
+## 사진으로 복기하기
+
+기록 창에서 테이프 색상과 막힌 유형을 고르고 사진 한 장을 첨부합니다. 완등을 체크하면 막힌 유형은 저장하지 않습니다. 성장 기록에서 업장별로 최근 도전 색상과 최근 완등 색상을 확인하고 사진을 눌러 확대할 수 있습니다. 다시 도전하면 업장, 문제와 색상만 이어집니다.
+
+색상과 유형은 직접 선택합니다. 사진은 긴 변 최대 1600픽셀의 JPEG로 변환해 현재 브라우저의 IndexedDB에 보관합니다. 기록을 삭제하면 첨부 사진도 삭제합니다. 브라우저 데이터를 지우면 기록과 사진이 사라집니다.

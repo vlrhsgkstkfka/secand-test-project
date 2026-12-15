@@ -91,3 +91,20 @@ output { font-size:clamp(48px,11vw,78px); font-weight:bold; font-variant-numeric
   .actions a { padding:15px 12px }
   .clock button { padding:10px }
 }
+
+/* 색상 이름도 함께 표시해 비슷한 색의 테이프를 구분한다. */
+[hidden] { display:none !important }
+#entry select { text-overflow:ellipsis }
+#entry input[type=file] { padding:9px; font-size:14px }
+#entry input::file-selector-button { background:#e4eddc; color:var(--ink); border:none; border-radius:8px; padding:9px; margin-right:8px }
+#preview, .snapshot img, #fullPhoto { display:block; width:100%; object-fit:contain; border-radius:12px }
+#preview { max-height:180px; margin-bottom:6px }
+.snapshot { display:block; width:100%; margin:10px 0; padding:0; background:var(--paper); overflow:hidden }
+.snapshot img { max-height:240px; object-fit:cover }
+#viewer { width:min(96%,900px); padding:12px }
+#viewer form { text-align:right; margin-bottom:8px }
+#fullPhoto { max-height:72dvh }
+#lastColor, .tags { background:#edf3e9; border-radius:12px; padding:10px 12px; font-size:14px }
+.tags { margin-top:8px }
+.swatch { display:inline-block; width:13px; height:13px; border:1px solid #193d3540; border-radius:50%; margin-right:6px; vertical-align:-1px }
+#saveEntry { position:sticky; bottom:0 }

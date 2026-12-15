@@ -87,6 +87,7 @@
   <section id="history" hidden>
     <div class="row"><h1>성장 기록</h1><button class="primary" data-new>＋ 기록</button></div>
     <label>업장별 보기<select id="filter"></select></label>
+    <p id="lastColor" hidden></p>
     <div id="records"></div>
     <p>기록은 이 기기의 현재 브라우저에 저장됩니다.</p>
   </section>
@@ -125,12 +126,30 @@
     <label>방문 날짜<input type="date" name="date" required></label>
     <label>업장 이름<input name="gym" list="gyms" required maxlength="40" placeholder="예) 신주쿠점"></label>
     <datalist id="gyms"></datalist>
-    <label>문제 색상과 번호 또는 위치<input name="route" required maxlength="45" placeholder="예) 파랑 3번"></label>
+    <label>문제 번호 또는 위치<input name="route" required maxlength="45" placeholder="예) 경사벽 3번"></label>
+    <!-- 업장마다 등급이 달라 색상을 직접 선택하며, 목록에 없는 색도 입력할 수 있다. -->
+    <label>최종 도전 색상 (테이프)<select name="tape"><option value="">선택 안 함</option></select></label>
+    <label hidden id="customLabel">색상 이름<input name="customTape" maxlength="20" placeholder="예) 민트"></label>
     <label>도달한 홀드 수<input name="holds" type="number" min="0" max="999" required value="0"></label>
     <label><input name="top" type="checkbox"> 완등했어요</label>
+    <label id="issueLabel">막힌 문제 유형<select name="issue">
+      <option value="">선택 안 함</option>
+      <option>슬랩 · 균형 잡기</option><option>오버행 · 몸 붙이기</option>
+      <option>다이노 · 점프</option><option>코디네이션 · 연속 동작</option>
+      <option>발 디디기 · 풋워크</option><option>작은 홀드 · 크림프</option>
+      <option>둥근 홀드 · 슬로퍼</option><option>맨틀 · 밀어 올리기</option>
+      <option>기타 · 메모에 작성</option>
+    </select></label>
+    <label>문제 사진 (선택)<input type="file" id="photo" accept="image/*"></label>
+    <div id="previewBox" hidden><img id="preview" alt="저장할 문제 사진"><button type="button" id="clearPhoto">사진 빼기</button></div>
+    <small id="photoHint" role="status">사진은 이 브라우저에만 저장돼요.</small>
     <label>메모 (선택)<input name="note" maxlength="150" placeholder="막혔던 동작이나 연습할 기술"></label>
-    <button class="primary">기록 저장</button>
+    <button id="saveEntry" class="primary">기록 저장</button>
   </form>
+</dialog>
+<dialog id="viewer" aria-label="문제 사진 확대">
+  <form method="dialog"><button>닫기</button></form>
+  <img id="fullPhoto" alt="등반 문제 사진">
 </dialog>
 </body>
 </html>
