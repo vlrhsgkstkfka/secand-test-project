@@ -1,11 +1,14 @@
 * { box-sizing: border-box }
+/* 앱 전체에서 사용하는 글자색, 배경색, 경계선 색, 강조색 */
 :root { --ink:#193d35; --paper:#f6f6ef; --line:#dfe5dd; --lime:#daf58b }
 body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 "Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all; overflow-wrap:anywhere }
+/* 작은 화면에서는 너비의 92%를 쓰고 큰 화면에서는 최대 760px로 제한한다. */
 header, main, nav { width:min(92%,760px); margin:auto }
 header, .row, .stats, nav { display:flex; align-items:center; justify-content:space-between; gap:10px }
 header { padding:24px 0 }
 .brand { display:flex; align-items:center; gap:10px; font-size:22px; font-weight:900; letter-spacing:-1.3px }
 .brand i { width:35px; height:32px; background:var(--ink); clip-path:polygon(0 90%,32% 22%,44% 45%,64% 0,100% 90%,80% 90%,64% 50%,47% 90%,32% 65%,20% 90%) }
+/* 고정된 하단 메뉴가 마지막 내용을 가리지 않도록 여백을 둔다. */
 main { padding-bottom:125px }
 a { color:inherit; text-decoration:none; font-size:14px; font-weight:bold }
 a:hover { text-decoration:underline }
@@ -16,7 +19,9 @@ p { color:#51675f; margin:10px 0 16px }
 button,input,select { font:inherit; color:inherit; border:1px solid var(--line); border-radius:12px; background:white; padding:11px 14px; max-width:100% }
 button,summary { cursor:pointer; font-weight:bold }
 button:hover { filter:brightness(.94) }
+/* 주요 버튼과 현재 선택한 타이머 시간에 같은 강조색을 적용한다. */
 .primary, button[aria-pressed=true] { background:var(--ink); color:white; border-color:transparent }
+/* 오늘의 목표 카드 안에서 해, 산, 등반 경로를 겹쳐 배치한다. */
 .hero { overflow:hidden; position:relative; isolation:isolate; background:linear-gradient(115deg,#103831 20%,#2b675c 68%,#8fb5a1); color:white; border-radius:25px }
 .copy { position:relative; padding:clamp(22px,5vw,38px); width:68%; background:linear-gradient(90deg,#113e36 2%,transparent) }
 .copy small { display:block; margin-bottom:12px; color:var(--lime); font-weight:bold }
@@ -26,10 +31,12 @@ button:hover { filter:brightness(.94) }
 .ridge { position:absolute; inset:0; background:#36776a; clip-path:polygon(0 95%,42% 62%,55% 72%,73% 30%,78% 39%,89% 18%,100% 37%,100% 100%,0 100%) }
 .near { background:#17473f; clip-path:polygon(0 96%,52% 80%,67% 53%,70% 58%,85% 37%,92% 44%,100% 29%,100% 100%,0 100%) }
 .trail { position:absolute; right:0; height:100%; width:42%; bottom:0 }
+/* 세 가지 통계를 같은 너비로 나누고 항목 사이에만 선을 넣는다. */
 .stats { padding:23px 0 28px; text-align:center }
 .stats div { flex:1; font-size:13px; color:#526960 }
 .stats div+div { border-left:1px solid #ced7ce }
 strong { display:block; font-size:24px; color:var(--ink) }
+/* 기술 배우기와 스트레칭 바로가기를 두 열로 배치한다. */
 .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
 .actions { margin:12px 0 26px }
 .actions a,article,details,.clock { padding:18px; border-radius:18px; background:white; border:1px solid var(--line) }
@@ -40,15 +47,18 @@ strong { display:block; font-size:24px; color:var(--ink) }
 article,details,.clock { margin:12px 0 }
 article p { white-space:pre-wrap; margin-bottom:0 }
 article button { padding:8px 12px; font-size:14px }
+/* 휴대폰 하단의 시스템 조작 영역을 피해 메뉴를 고정한다. */
 nav { position:fixed; z-index:2; bottom:12px; bottom:calc(12px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); background:#153e36; color:white; padding:7px; border-radius:22px; box-shadow:0 6px 24px #10261f30 }
 nav a { flex:1; text-align:center; padding:13px 0; border-radius:16px }
 nav a[aria-current] { background:var(--lime); color:var(--ink) }
+/* 기록 입력 창은 화면 높이의 90%까지만 늘어난다. */
 dialog { width:min(94%,450px); border:0; border-radius:20px; padding:22px; color:inherit; max-height:90dvh }
 dialog::backdrop { background:#071f1bae }
 label { display:block; margin:14px 0; font-size:14px; font-weight:bold }
 input:not([type=checkbox]),select { display:block; width:100%; min-width:0; margin-top:5px; font-size:16px; font-weight:400 }
 input[type=checkbox] { width:18px; height:18px; vertical-align:middle }
 form .primary { width:100% }
+/* 영상은 가로세로 비율을 유지하고 타이머 숫자는 같은 폭으로 표시한다. */
 iframe { width:100%; aspect-ratio:16/9; border:0; border-radius:16px; background:#173e36 }
 .clock { text-align:center }
 output { font-size:clamp(48px,11vw,78px); font-weight:bold; font-variant-numeric:tabular-nums }
@@ -58,18 +68,21 @@ output { font-size:clamp(48px,11vw,78px); font-weight:bold; font-variant-numeric
 .grades th, .grades td { padding:9px 2px; border-bottom:1px solid var(--line) }
 .grades thead { background:#edf3e9; font-size:13px }
 .grades th small { display:block; font-weight:400 }
+/* 각 셀의 --tape 값을 읽어 색상 이름 앞에 원을 그린다. */
 .grades td::before {
   content:""; display:inline-block; width:12px; height:12px; margin-right:5px;
   border-radius:50%; vertical-align:-1px; background:var(--tape); border:1px solid #173e3638;
 }
 .sources { display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:12px }
 .sources a { font-size:13px; text-decoration:underline }
+/* 좁은 화면에서도 세 브랜드를 나란히 볼 수 있도록 표의 여백과 글자 크기를 줄인다. */
 @media(max-width:480px) {
   .grades { padding:12px }
   .grades thead, .grades th small { font-size:11px }
   .grades table { font-size:13px }
   .grades td::before { margin-right:3px; width:10px; height:10px }
 }
+/* 휴대폰 화면에 맞춰 메뉴와 목표 카드, 버튼의 크기를 조절한다. */
 @media(max-width:500px) {
   nav { gap:2px }
   nav a { font-size:13px }

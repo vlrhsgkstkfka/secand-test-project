@@ -1,3 +1,4 @@
+// 각 기술은 이름, 어려움을 겪는 상황, 동작 원리, 연습 방법 순으로 작성한다.
 const techniques = [
   ["풋워크", "발을 디딜 때 자꾸 미끄러진다면",
     "작은 발판은 신발 앞쪽으로 정확히 디뎌야 체중을 싣기 쉽습니다. 발끝이 닿을 위치를 먼저 정해 보세요.",
@@ -16,6 +17,7 @@ const techniques = [
     "낮고 넓은 홀드에 뒤꿈치를 대고 몸이 흔들리지 않는 범위에서 가볍게 당겨 보세요."]
 ];
 
+// 배열에서 기술을 하나씩 꺼내 펼쳐 볼 수 있는 설명과 연습 목표를 만든다.
 for (const [name, situation, principle, exercise] of techniques) {
   const lesson = document.createElement("details");
   lesson.innerHTML = "<summary></summary><p></p><b>연습 목표</b><p></p>";
@@ -25,6 +27,7 @@ for (const [name, situation, principle, exercise] of techniques) {
   practice.textContent = exercise;
   const button = document.createElement("button");
   button.textContent = "이 기술로 도전 기록하기";
+  // 기록 창을 연 다음 메모에 선택한 기술 이름을 미리 적는다.
   button.onclick = () => {
     openForm();
     fields.note.value = name + " 연습 · ";

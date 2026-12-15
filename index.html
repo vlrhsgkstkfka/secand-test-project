@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>한 홀드 더 · 클라이밍 노트</title>
   <link rel="stylesheet" href="style.css">
+  <!-- HTML을 모두 읽은 뒤 공통 함수, 기록, 기술 안내, 타이머 순으로 실행한다. -->
   <script defer src="app.js"></script>
   <script defer src="log.js"></script>
   <script defer src="guide.js"></script>
@@ -13,9 +14,11 @@
 <body>
 <header>
   <a href="#home" class="brand"><i></i>한 홀드 더</a>
+  <!-- 구글 지도에서 주변 볼더링 시설을 검색한다. -->
   <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=bouldering+gym">주변 암장 ↗</a>
 </header>
 <main>
+  <!-- 홈 화면의 목표와 통계는 저장된 등반 기록을 바탕으로 갱신한다. -->
   <section id="home">
     <div class="hero">
       <div class="sun"></div><div class="ridge"></div><div class="ridge near"></div>
@@ -33,6 +36,7 @@
         <button class="primary" data-new>＋ 기록 남기기</button>
       </div>
     </div>
+    <!-- 방문 횟수, 완등한 문제 수, 전체 시도 횟수는 각각 다른 기준으로 집계한다. -->
     <div class="stats">
       <div>방문 횟수<strong id="visits">0회</strong></div>
       <div>완등한 문제<strong id="tops">0개</strong></div>
@@ -45,6 +49,7 @@
     </div>
     <div class="row"><h2>최근 기록</h2><a href="#history">전체 보기 →</a></div>
     <div id="recent"></div>
+    <!-- 한 행은 같은 급수에 해당한다. 지점별 테이프 색을 바꿀 때 색상 코드와 이름을 함께 수정한다. -->
     <details class="grades">
       <summary>일본 클라이밍 브랜드별 난이도 비교</summary>
       <p>같은 급수의 테이프 색상을 가로로 비교하세요. 아래로 갈수록 어려워집니다.</p>
@@ -78,18 +83,21 @@
       </div>
     </details>
   </section>
+  <!-- 업장을 선택하면 해당 업장의 기록만 목록에 표시한다. -->
   <section id="history" hidden>
     <div class="row"><h1>성장 기록</h1><button class="primary" data-new>＋ 기록</button></div>
     <label>암장별 보기<select id="filter"></select></label>
     <div id="records"></div>
     <p>기록은 이 기기의 현재 브라우저에 저장됩니다.</p>
   </section>
+  <!-- 기술별 설명과 연습 목표는 guide.js에서 lessons 영역에 추가한다. -->
   <section id="guide" hidden>
     <h1>기술 배우기</h1>
     <p>막혔던 순간을 떠올리며 연습할 동작을 골라 보세요.</p>
     <div id="lessons"></div>
     <a href="https://www.rei.com/learn/expert-advice/climbing-techniques.html" target="_blank" rel="noopener">REI 동작별 사진과 설명 ↗</a>
   </section>
+  <!-- 동작 선택에 따라 영상 시작 위치와 타이머 상태가 바뀐다. -->
   <section id="warm" hidden>
     <h1>스트레칭</h1>
     <label>준비운동 선택<select id="move"></select></label>
@@ -105,10 +113,12 @@
     </div>
   </section>
 </main>
+<!-- 메뉴 링크의 # 뒤에 있는 이름과 각 화면의 id를 연결한다. -->
 <nav aria-label="주 메뉴">
   <a href="#home">홈</a><a href="#history">성장 기록</a>
   <a href="#guide">기술 배우기</a><a href="#warm">스트레칭</a>
 </nav>
+<!-- 새 기록, 다시 도전, 기술 연습에 같은 입력 창을 사용한다. -->
 <dialog id="editor" aria-labelledby="formTitle">
   <form id="entry">
     <div class="row"><h2 id="formTitle">등반 기록</h2><button type="button" id="close" aria-label="닫기">✕</button></div>
