@@ -30,7 +30,7 @@ button:hover { filter:brightness(.94) }
 .stats div { flex:1; font-size:13px; color:#526960 }
 .stats div+div { border-left:1px solid #ced7ce }
 strong { display:block; font-size:24px; color:var(--ink) }
-.actions,#compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
 .actions { margin:12px 0 26px }
 .actions a,article,details,.clock { padding:18px; border-radius:18px; background:white; border:1px solid var(--line) }
 .actions a:first-child { background:#e4eddc }
@@ -54,9 +54,22 @@ iframe { width:100%; aspect-ratio:16/9; border:0; border-radius:16px; background
 output { font-size:clamp(48px,11vw,78px); font-weight:bold; font-variant-numeric:tabular-nums }
 .clock button { margin:4px }
 #presets { margin-bottom:12px }
-#compare label { margin:6px 0 }
-#compare input { padding:9px }
-#compare ol { padding-left:24px }
+.grades table { width:100%; border-collapse:collapse; text-align:center; font-size:14px }
+.grades th, .grades td { padding:9px 2px; border-bottom:1px solid var(--line) }
+.grades thead { background:#edf3e9; font-size:13px }
+.grades th small { display:block; font-weight:400 }
+.grades td::before {
+  content:""; display:inline-block; width:12px; height:12px; margin-right:5px;
+  border-radius:50%; vertical-align:-1px; background:var(--tape); border:1px solid #173e3638;
+}
+.sources { display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:12px }
+.sources a { font-size:13px; text-decoration:underline }
+@media(max-width:480px) {
+  .grades { padding:12px }
+  .grades thead, .grades th small { font-size:11px }
+  .grades table { font-size:13px }
+  .grades td::before { margin-right:3px; width:10px; height:10px }
+}
 @media(max-width:500px) {
   nav { gap:2px }
   nav a { font-size:13px }
