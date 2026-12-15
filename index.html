@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>한 홀드 더 · 클라이밍 노트</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <script defer src="log.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="timer.js"></script>
+</head>
+<body>
+<header>
+  <a href="#home" class="brand"><i></i>한 홀드 더</a>
+  <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=bouldering+gym">주변 암장 ↗</a>
+</header>
+<main>
+  <section id="home">
+    <div class="hero">
+      <div class="sun"></div><div class="ridge"></div><div class="ridge near"></div>
+      <svg class="trail" viewBox="0 0 200 230" aria-hidden="true">
+        <path d="M100 244 Q30 207 104 181 T114 131 Q63 117 101 92 L155 49" fill="none" stroke="white" stroke-width="2.5" stroke-dasharray="5 6"/>
+        <g fill="#ffba70" stroke="#163e38" stroke-width="3">
+          <circle cx="104" cy="181" r="6"/><circle cx="114" cy="131" r="6"/>
+          <circle cx="101" cy="92" r="6"/><circle cx="155" cy="49" r="7"/>
+        </g>
+      </svg>
+      <div class="copy">
+        <small>오늘의 목표</small>
+        <h1 id="goal">첫 문제에<br>도전해 보세요</h1>
+        <p id="context">어디까지 올랐는지 남겨 보세요.</p>
+        <button class="primary" data-new>＋ 기록 남기기</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div>방문 횟수<strong id="visits">0회</strong></div>
+      <div>완등한 문제<strong id="tops">0개</strong></div>
+      <div>도전 기록<strong id="tries">0건</strong></div>
+    </div>
+    <h2>등반 준비</h2>
+    <div class="actions">
+      <a href="#guide"><b>기술 배우기</b><span>기초 동작 5가지 ↗</span></a>
+      <a href="#warm"><b>스트레칭</b><span>영상과 타이머 ↗</span></a>
+    </div>
+    <div class="row"><h2>최근 기록</h2><a href="#history">전체 보기 →</a></div>
+    <div id="recent"></div>
+    <details><summary>암장별 난이도표 비교</summary><p>각 암장의 쉬운 색부터 순서대로 입력하세요. 같은 순서라도 실제 난이도는 다를 수 있어요.</p><div id="compare"></div></details>
+  </section>
+  <section id="history" hidden>
+    <div class="row"><h1>성장 기록</h1><button class="primary" data-new>＋ 기록</button></div>
+    <label>암장별 보기<select id="filter"></select></label>
+    <div id="records"></div>
+    <p>기록은 이 기기의 현재 브라우저에 저장됩니다.</p>
+  </section>
+  <section id="guide" hidden>
+    <h1>기술 배우기</h1>
+    <p>막혔던 순간을 떠올리며 연습할 동작을 골라 보세요.</p>
+    <div id="lessons"></div>
+    <a href="https://www.rei.com/learn/expert-advice/climbing-techniques.html" target="_blank" rel="noopener">REI 동작별 사진과 설명 ↗</a>
+  </section>
+  <section id="warm" hidden>
+    <h1>스트레칭</h1>
+    <label>준비운동 선택<select id="move"></select></label>
+    <iframe id="video" loading="lazy" title="클라이밍 준비운동 예시" allowfullscreen></iframe>
+    <a id="watch" target="_blank" rel="noopener">YouTube에서 영상 열기 ↗</a>
+    <div class="clock">
+      <output aria-live="off" id="time">00:30</output>
+      <p id="status" role="status">준비</p>
+      <div id="presets"></div>
+      <button id="next">다음 동작 →</button>
+      <button id="start" class="primary">시작</button>
+      <button id="reset">초기화</button>
+    </div>
+  </section>
+</main>
+<nav aria-label="주 메뉴">
+  <a href="#home">홈</a><a href="#history">성장 기록</a>
+  <a href="#guide">기술 배우기</a><a href="#warm">스트레칭</a>
+</nav>
+<dialog id="editor" aria-labelledby="formTitle">
+  <form id="entry">
+    <div class="row"><h2 id="formTitle">등반 기록</h2><button type="button" id="close" aria-label="닫기">✕</button></div>
+    <label>방문 날짜<input type="date" name="date" required></label>
+    <label>암장 이름<input name="gym" list="gyms" required maxlength="40" placeholder="예) 신주쿠점"></label>
+    <datalist id="gyms"></datalist>
+    <label>문제 색상과 번호 또는 위치<input name="route" required maxlength="45" placeholder="예) 파랑 3번"></label>
+    <label>도달한 홀드 수<input name="holds" type="number" min="0" max="999" required value="0"></label>
+    <label><input name="top" type="checkbox"> 완등했어요</label>
+    <label>메모 (선택)<input name="note" maxlength="150" placeholder="막혔던 동작이나 연습할 기술"></label>
+    <button class="primary">기록 저장</button>
+  </form>
+</dialog>
+</body>
+</html>
