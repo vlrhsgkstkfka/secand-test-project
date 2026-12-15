@@ -1,0 +1,67 @@
+* { box-sizing: border-box }
+:root { --ink:#193d35; --paper:#f6f6ef; --line:#dfe5dd; --lime:#daf58b }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 "Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all; overflow-wrap:anywhere }
+header, main, nav { width:min(92%,760px); margin:auto }
+header, .row, .stats, nav { display:flex; align-items:center; justify-content:space-between; gap:10px }
+header { padding:24px 0 }
+.brand { display:flex; align-items:center; gap:10px; font-size:22px; font-weight:900; letter-spacing:-1.3px }
+.brand i { width:35px; height:32px; background:var(--ink); clip-path:polygon(0 90%,32% 22%,44% 45%,64% 0,100% 90%,80% 90%,64% 50%,47% 90%,32% 65%,20% 90%) }
+main { padding-bottom:125px }
+a { color:inherit; text-decoration:none; font-size:14px; font-weight:bold }
+a:hover { text-decoration:underline }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(28px,5vw,38px); line-height:1.22; letter-spacing:-1.5px }
+h2 { font-size:21px; letter-spacing:-.8px }
+p { color:#51675f; margin:10px 0 16px }
+button,input,select { font:inherit; color:inherit; border:1px solid var(--line); border-radius:12px; background:white; padding:11px 14px; max-width:100% }
+button,summary { cursor:pointer; font-weight:bold }
+button:hover { filter:brightness(.94) }
+.primary, button[aria-pressed=true] { background:var(--ink); color:white; border-color:transparent }
+.hero { overflow:hidden; position:relative; isolation:isolate; background:linear-gradient(115deg,#103831 20%,#2b675c 68%,#8fb5a1); color:white; border-radius:25px }
+.copy { position:relative; padding:clamp(22px,5vw,38px); width:68%; background:linear-gradient(90deg,#113e36 2%,transparent) }
+.copy small { display:block; margin-bottom:12px; color:var(--lime); font-weight:bold }
+.copy p { font-size:14px; color:#edf6ed }
+.copy button { background:var(--lime); color:var(--ink) }
+.sun { position:absolute; width:23%; aspect-ratio:1; border-radius:50%; background:#ffbf80; right:8%; top:10% }
+.ridge { position:absolute; inset:0; background:#36776a; clip-path:polygon(0 95%,42% 62%,55% 72%,73% 30%,78% 39%,89% 18%,100% 37%,100% 100%,0 100%) }
+.near { background:#17473f; clip-path:polygon(0 96%,52% 80%,67% 53%,70% 58%,85% 37%,92% 44%,100% 29%,100% 100%,0 100%) }
+.trail { position:absolute; right:0; height:100%; width:42%; bottom:0 }
+.stats { padding:23px 0 28px; text-align:center }
+.stats div { flex:1; font-size:13px; color:#526960 }
+.stats div+div { border-left:1px solid #ced7ce }
+strong { display:block; font-size:24px; color:var(--ink) }
+.actions,#compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.actions { margin:12px 0 26px }
+.actions a,article,details,.clock { padding:18px; border-radius:18px; background:white; border:1px solid var(--line) }
+.actions a:first-child { background:#e4eddc }
+.actions a:last-child { background:#ffead6 }
+.actions b { font-size:18px; display:block; margin-bottom:6px }
+.actions span,small { font-size:13px }
+article,details,.clock { margin:12px 0 }
+article p { white-space:pre-wrap; margin-bottom:0 }
+article button { padding:8px 12px; font-size:14px }
+nav { position:fixed; z-index:2; bottom:12px; bottom:calc(12px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); background:#153e36; color:white; padding:7px; border-radius:22px; box-shadow:0 6px 24px #10261f30 }
+nav a { flex:1; text-align:center; padding:13px 0; border-radius:16px }
+nav a[aria-current] { background:var(--lime); color:var(--ink) }
+dialog { width:min(94%,450px); border:0; border-radius:20px; padding:22px; color:inherit; max-height:90dvh }
+dialog::backdrop { background:#071f1bae }
+label { display:block; margin:14px 0; font-size:14px; font-weight:bold }
+input:not([type=checkbox]),select { display:block; width:100%; min-width:0; margin-top:5px; font-size:16px; font-weight:400 }
+input[type=checkbox] { width:18px; height:18px; vertical-align:middle }
+form .primary { width:100% }
+iframe { width:100%; aspect-ratio:16/9; border:0; border-radius:16px; background:#173e36 }
+.clock { text-align:center }
+output { font-size:clamp(48px,11vw,78px); font-weight:bold; font-variant-numeric:tabular-nums }
+.clock button { margin:4px }
+#presets { margin-bottom:12px }
+#compare label { margin:6px 0 }
+#compare input { padding:9px }
+#compare ol { padding-left:24px }
+@media(max-width:500px) {
+  nav { gap:2px }
+  nav a { font-size:13px }
+  .copy { width:76%; padding-right:10px }
+  .trail { right:-4%; height:82% }
+  .actions a { padding:15px 12px }
+  .clock button { padding:10px }
+}
