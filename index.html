@@ -15,7 +15,7 @@
 <header>
   <a href="#home" class="brand"><i></i>한 홀드 더</a>
   <!-- 구글 지도에서 주변 볼더링 시설을 검색한다. -->
-  <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=bouldering+gym">주변 암장 ↗</a>
+  <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=bouldering+gym">주변 클라이밍장 ↗</a>
 </header>
 <main>
   <!-- 홈 화면의 목표와 통계는 저장된 등반 기록을 바탕으로 갱신한다. -->
@@ -86,7 +86,7 @@
   <!-- 업장을 선택하면 해당 업장의 기록만 목록에 표시한다. -->
   <section id="history" hidden>
     <div class="row"><h1>성장 기록</h1><button class="primary" data-new>＋ 기록</button></div>
-    <label>암장별 보기<select id="filter"></select></label>
+    <label>업장별 보기<select id="filter"></select></label>
     <div id="records"></div>
     <p>기록은 이 기기의 현재 브라우저에 저장됩니다.</p>
   </section>
@@ -123,7 +123,7 @@
   <form id="entry">
     <div class="row"><h2 id="formTitle">등반 기록</h2><button type="button" id="close" aria-label="닫기">✕</button></div>
     <label>방문 날짜<input type="date" name="date" required></label>
-    <label>암장 이름<input name="gym" list="gyms" required maxlength="40" placeholder="예) 신주쿠점"></label>
+    <label>업장 이름<input name="gym" list="gyms" required maxlength="40" placeholder="예) 신주쿠점"></label>
     <datalist id="gyms"></datalist>
     <label>문제 색상과 번호 또는 위치<input name="route" required maxlength="45" placeholder="예) 파랑 3번"></label>
     <label>도달한 홀드 수<input name="holds" type="number" min="0" max="999" required value="0"></label>

@@ -45,7 +45,7 @@ entry.onsubmit = event => {
     note: fields.note.value.trim()
   };
   if (!record.gym || !record.route) {
-    alert("암장 이름과 문제를 입력해 주세요.");
+    alert("업장 이름과 문제를 입력해 주세요.");
     return;
   }
   if (persist([record, ...records])) {
@@ -126,7 +126,7 @@ function showHistory() {
 }
 
 function renderLog() {
-  // 같은 날 같은 암장에서 여러 문제를 시도해도 방문은 한 번이다.
+  // 같은 날 같은 업장에서 여러 문제를 시도해도 방문은 한 번이다.
   const visits = new Set(records.map(r => JSON.stringify([r.date, r.gym])));
   // 같은 업장의 같은 문제를 여러 번 완등해도 문제 수는 한 개만 늘어난다.
   const tops = new Set(records.filter(r => r.top).map(r => JSON.stringify([r.gym, r.route])));
@@ -136,7 +136,7 @@ function renderLog() {
   // 기록에 있는 업장 이름으로 필터와 입력 창의 자동 완성 목록을 다시 만든다.
   const selected = filter.value;
   const gyms = new Set(records.map(r => r.gym));
-  filter.replaceChildren(new Option("전체 암장", ""));
+  filter.replaceChildren(new Option("전체 업장", ""));
   byId("gyms").replaceChildren();
   for (const gym of gyms) {
     filter.add(new Option(gym, gym));
